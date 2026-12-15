@@ -42,6 +42,7 @@ interface DashboardViewProps {
   onOpenUpload: () => void;
   onOpenAuditExport: () => void;
   onOpenQboSettings: () => void;
+  onOpenDataInjector?: () => void;
 }
 
 export const DashboardView: React.FC<DashboardViewProps> = ({
@@ -53,7 +54,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   onOpenUpload,
   onOpenAuditExport,
   onOpenQboSettings,
+  onOpenDataInjector,
 }) => {
+  const [showBanner, setShowBanner] = React.useState(true);
+
   const autoPaidInvoices = invoices.filter(
     (i) => i.status === 'PAID' && i.routeDecision === 'R1_AUTO_PAY'
   );
@@ -79,7 +83,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   const stpRate = metrics?.autoPaidPct || 94.2;
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <div className="space-y-5 animate-in fade-in duration-200">
       {/* Top KPI Metrics Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         <div className="bg-white rounded-xl p-4 border border-slate-200/90 shadow-xs flex items-center justify-between">

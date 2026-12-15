@@ -8,6 +8,19 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+      (function() {
+        window.addEventListener('unhandledrejection', function(event) {
+          var r = event.reason || '';
+          var str = (r.message || r.stack || String(r)).toLowerCase();
+          if (str.includes('websocket') || str.includes('ws://') || str.includes('wss://') || str.includes('closed without opened')) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            return false;
+          }
+        }, true);
+      })();
+    </script>
   </head>
   <body class="bg-slate-50/80 text-slate-900 antialiased font-sans selection:bg-blue-600 selection:text-white min-h-screen">
     <div id="root"></div>

@@ -15,6 +15,7 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import { formatINR } from '../lib/utils.js';
+import { processUploadApi } from '../lib/apiService.js';
 
 interface UploadModalProps {
   isOpen: boolean;
@@ -155,17 +156,13 @@ export const UploadModal: React.FC<UploadModalProps> = ({
         };
       }
 
-      const res = await fetch('/api/invoices/upload', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-
-      const data = await res.json();
-      onUploadSuccess(data);
+      const data = await processUploadApi(payload);
+      if (data) {
+        onUploadSuccess(data);
+      }
       onClose();
     } catch (err) {
-      console.error('Forensic inspection failed:', err);
+      console.warn('Forensic inspection warning:', err);
     } finally {
       setLoading(false);
     }

@@ -263,6 +263,7 @@ export function App() {
             onOpenUpload={() => setIsUploadOpen(true)}
             onOpenAuditExport={() => setIsAuditExportOpen(true)}
             onOpenQboSettings={() => setIsQboSettingsOpen(true)}
+            onOpenDataInjector={() => setIsDataInjectorOpen(true)}
           />
         )}
 

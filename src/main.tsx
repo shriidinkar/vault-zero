@@ -3,27 +3,33 @@ import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
 
-// Gracefully handle any benign container websocket connection errors
+// Gracefully intercept and silence sandbox/container websocket promise rejections
 if (typeof window !== 'undefined') {
-  window.addEventListener('unhandledrejection', (event) => {
-    if (
-      event.reason &&
-      (typeof event.reason.message === 'string' &&
-        (event.reason.message.includes('WebSocket') ||
-          event.reason.message.includes('ws://') ||
-          event.reason.message.includes('wss://')))
-    ) {
-      event.preventDefault();
-    }
-  });
+  window.addEventListener(
+    'unhandledrejection',
+    (event) => {
+      const r = event?.reason || '';
+      const str = (r?.message || r?.stack || String(r)).toLowerCase();
+      if (
+        str.includes('websocket') ||
+        str.includes('ws://') ||
+        str.includes('wss://') ||
+        str.includes('closed without opened')
+      ) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+    },
+    true,
+  );
 
   const originalConsoleError = console.error;
   console.error = (...args: any[]) => {
+    const text = String(args[0] || '');
     if (
-      args[0] &&
-      typeof args[0] === 'string' &&
-      (args[0].includes('failed to connect to websocket') ||
-        args[0].includes('[vite] failed to connect to websocket'))
+      text.includes('failed to connect to websocket') ||
+      text.includes('[vite] failed to connect to websocket') ||
+      text.includes('closed without opened')
     ) {
       return;
     }

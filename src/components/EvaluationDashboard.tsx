@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { EvaluationMetrics } from '../types.js';
 import { formatINR } from '../lib/utils.js';
+import { fetchEvalApi } from '../lib/apiService.js';
 
 interface EvaluationDashboardProps {
   isOpen: boolean;
@@ -27,11 +28,12 @@ export const EvaluationDashboard: React.FC<EvaluationDashboardProps> = ({
   const fetchEval = async () => {
     setLoading(true);
     try {
-      const res = await fetch('/api/eval');
-      const data = await res.json();
-      setMetrics(data);
+      const data = await fetchEvalApi();
+      if (data) {
+        setMetrics(data);
+      }
     } catch (err) {
-      console.error('Eval error:', err);
+      console.warn('Eval error:', err);
     } finally {
       setLoading(false);
     }
